@@ -1,0 +1,33 @@
+@page "/events/{Id:guid}"
+@using EventEase.Models
+@inject EventEase.Services.EventService EventService
+
+<h2>Event Details</h2>
+
+@if (eventModel == null)
+{
+  <p>Loading or event not found.</p>
+}
+else
+{
+  <EventCard Event="eventModel" />
+  <RegistrationForm EventId="eventModel.Id" />
+  <AttendanceTracker Event="eventModel" />
+}
+
+@code {
+  [Parameter] public Guid Id { get; set; }
+
+  private EventModel eventModel;
+
+  protected override async Task OnParametersSetAsync()
+  {
+    eventModel = await EventService.GetByIdAsync(Id);
+    if (eventModel == null)
+    {
+      // ở đây bạn có thể redirect về /events hoặc hiện thông báo lỗi
+      Console.WriteLine($"Event with Id {Id} not found.");
+    }
+  }
+}
+

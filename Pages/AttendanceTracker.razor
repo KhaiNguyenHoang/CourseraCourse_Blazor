@@ -1,0 +1,41 @@
+@using EventEase.Models
+@inject EventEase.Services.EventService EventService
+
+
+@if (Event == null)
+{
+  <p>Loading...</p>
+}
+else
+{
+  <h4>Attendance - @Event.Title</h4>
+  <ul>
+    @foreach (var a in Event.Attendees)
+    {
+      <li>
+        <input type="checkbox" checked="@a.IsPresent" @onclick="(()=>Toggle(a.Id))" />
+        @a.Name (@a.Email)
+      </li>
+    }
+  </ul>
+}
+
+
+@code {
+  [Parameter] public EventModel Event { get; set; }
+
+
+  private async Task Toggle(string attendeeId)
+  {
+    try
+    {
+      await EventService.ToggleAttendanceAsync(Event.Id, attendeeId);
+      StateHasChanged();
+    }
+    catch (Exception ex)
+    {
+      // simple error handling - in production show user-friendly UI
+      Console.Error.WriteLine(ex.Message);
+    }
+  }
+}

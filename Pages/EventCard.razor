@@ -1,0 +1,34 @@
+@using EventEase.Models
+
+
+<div class="card">
+  <h3>@Event.Title</h3>
+  <p>@Event.Description</p>
+  <p><strong>Date:</strong> @Event.Date.ToString("dd MMM yyyy HH:mm")</p>
+
+
+  <label>Title (edit):</label>
+  <input @bind="Event.Title" /> <!-- two-way binding on reference type -->
+
+
+  <button @onclick="ToggleDetails">Toggle Details</button>
+
+
+  @if (showDetails)
+  {
+    <div class="details">
+      <p>Attendees: @Event.Attendees.Count</p>
+    </div>
+  }
+</div>
+
+
+@code {
+  [Parameter] public EventModel Event { get; set; }
+
+
+  private bool showDetails = false;
+
+
+  private void ToggleDetails() => showDetails = !showDetails;
+}
